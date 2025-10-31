@@ -1,0 +1,28 @@
+<div class="section_contract">
+  <h3>
+    <i class="fa-solid" [ngClass]="'fa-' + section.icon"></i>
+    {{ section.title }}
+  </h3>
+  <div class="content">
+    <div class="detail">
+      <dl>
+        <ng-container *ngFor="let section of section.items">
+          <dt>{{ section.label }} : </dt>
+          <dd [innerHtml]="section.name"></dd>
+        </ng-container>
+      </dl>
+    </div>
+
+    <div class="action">
+      <button
+        (click)="updateSection.emit(section.title)"
+        class="section_button"
+        type="button"
+        [attr.aria-label]="'Modifier ' + section.title"
+      >
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+        <span class="button_content_text">Modifier</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<h1>Récapitulatif du contrat</h1>
+
+<section class="card">
+  <div class="header">
+    <h2>Nouveau contrat</h2>
+    <select
+      (change)="onChange($event)"
+      name="filtre"
+      aria-label="Filtrer les sections du contrat"
+      aria-controls="liste_section_contrat"
+    >
+      <option
+        *ngFor="let title of allSectionTitle$ | async; index as i"
+        [value]="title"
+      >
+        {{ title }}
+      </option>
+    </select>
+  </div>
+  <ul id="liste_section_contrat" aria-label="Liste des sections du contrat">
+    <li
+      *ngFor="let section of contractSection$ | async"
+      [attr.aria-label]="section.title"
+    >
+      <kata-section-contract
+        [section]="section"
+        (updateSection)="updateSection($event)"
+      ></kata-section-contract>
+    </li>
+  </ul>
+</section>
+<output aria-live="polite" class="alert">
+  <ng-container *ngIf="selectedSection">
+    Section "{{ selectedSection }}" modifiée !
+  </ng-container>
+</output>

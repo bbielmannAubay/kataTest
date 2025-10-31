@@ -1,0 +1,14 @@
+@use "../variables.scss" as v;
+
+:host {
+  main {
+    max-width: v.$main_max_width;
+    margin: 0 20px;
+  }
+
+  @media screen and (min-width: v.$mobile_breakpoint) {
+    main {
+      margin: auto;
+    }
+  }
+}

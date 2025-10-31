@@ -1,1 +1,23 @@
+@use "variables" as v;
+
 /* You can add global styles to this file, and also import other style files */
+:root {
+  body {
+    font: 1rem "Open Sans", sans-serif;
+  }
+  nav {
+    background-color: v.$base-color;
+    menu {
+      display: inline-flex;
+      list-style: none;
+      gap: 1rem;
+      a {
+        color: white;
+      }
+    }
+  }
+
+  i.fa-solid {
+    color: v.$icon;
+  }
+}

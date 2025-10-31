@@ -1,0 +1,68 @@
+@use "../../../../variables" as v;
+
+:host {
+  .section_contract {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 1px lightgrey solid;
+
+    .content {
+      display: flex;
+      flex-direction: row;
+
+      .detail {
+        width: 80%;
+
+        dl {
+          dd {
+            font-weight: bold;
+            margin: 0;
+          }
+        }
+      }
+
+      .action {
+        width: 20%;
+        border-left: 1px lightgrey solid;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .section_button {
+          background-color: white;
+          border: none;
+          color: v.$base-color;
+          padding: 12px 16px;
+          font-size: 16px;
+          cursor: pointer;
+          outline-color: v.$base-color;
+
+          .button_content_text {
+            display: none;
+            margin-left: 1rem;
+            text-decoration: underline;
+          }
+
+          &:active,
+          &:hover {
+            background-color: lightgrey;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (min-width: v.$mobile_breakpoint) {
+    .section_contract {
+      .content {
+        .action {
+          .section_button {
+            .button_content_text {
+              display: inline-block;
+            }
+          }
+        }
+      }
+    }
+  }
+}
